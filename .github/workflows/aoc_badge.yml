@@ -6,6 +6,8 @@ on:
     - cron: '5 5 1-25 12 *'
         # Backup: 27 minutes after AoC unlocks
     - cron: '27 5 1-25 12 *'
+            # Backup: 52 minutes after AoC unlocks
+    - cron: '52 5 1-25 12 *'
   workflow_dispatch:
     inputs:
       day:
@@ -20,6 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Debug trigger
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Schedule: ${{ github.event.schedule }}"
+          echo "Triggered at: $(date -u)"
 
       - name: Build badge JSON
         env:
