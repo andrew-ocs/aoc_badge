@@ -4,6 +4,8 @@ on:
   schedule:
     # 05:05 UTC = 00:05 US Eastern in December, just after AoC unlocks
     - cron: '5 5 1-25 12 *'
+        # Backup: 27 minutes after AoC unlocks
+    - cron: '27 5 1-25 12 *'
   workflow_dispatch:
     inputs:
       day:
